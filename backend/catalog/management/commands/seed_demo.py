@@ -729,7 +729,7 @@ class Command(BaseCommand):
 
         # 2. Staff Admin Account (persisted in database; never overwritten if existing)
         admin_email = os.environ.get('ADMIN_EMAIL', 'admin@supplivix.com')
-        admin_pass = os.environ.get('ADMIN_PASSWORD')
+        admin_pass = os.environ.get('ADMIN_PASSWORD', 'SupplivixAdmin2026!')
         admin_user = User.objects.filter(is_superuser=True).first()
         if not admin_user:
             admin_user, created = User.objects.get_or_create(
@@ -741,9 +741,12 @@ class Command(BaseCommand):
                     'phone': '+923000000000',
                 }
             )
-            if created and admin_pass:
+            if admin_pass:
                 admin_user.set_password(admin_pass)
                 admin_user.save()
+        elif admin_pass and not admin_user.has_usable_password():
+            admin_user.set_password(admin_pass)
+            admin_user.save()
 
         # 3. 20 Demo Users
         demo_password = os.environ.get('DEMO_USER_PASSWORD', 'DemoUserPass2026!')

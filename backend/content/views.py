@@ -146,6 +146,7 @@ class PublicSettingsView(APIView):
             'announcement_text_secondary': SiteSetting.get_setting('announcement_text_secondary', 'Cash on Delivery (COD) Across Pakistan'),
             'store_phone': SiteSetting.get_setting('store_phone', '0302-5222405'),
             'store_email': SiteSetting.get_setting('store_email', 'supplivix@gmail.com'),
+            'corporate_address': SiteSetting.get_setting('corporate_address', 'Sillanwali Road, near bypass, Sargodha, Pakistan'),
             'instagram_url': SiteSetting.get_setting('instagram_url', 'https://www.instagram.com/supp.livix?utm_source=qr&xtok=YWhramgxNjNqOGI2'),
             'facebook_url': SiteSetting.get_setting('facebook_url', 'https://www.facebook.com/share/16RoXXSXb4L/'),
             'deals_enabled': SiteSetting.get_setting('deals_enabled', 'true').strip().lower() in ['true', '1', 'yes'],
