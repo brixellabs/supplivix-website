@@ -25,3 +25,4 @@ class Migration(migrations.Migration):
     operations = [
         migrations.RunPython(fix_hero_slide_paths, rollback_hero_slide_paths),
     ]
+

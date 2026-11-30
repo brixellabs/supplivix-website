@@ -12,8 +12,12 @@ export function getApiBaseUrl() {
   if (typeof window !== 'undefined' && window.location) {
     try {
       const currentHost = window.location.hostname;
+      const currentPort = window.location.port;
       // Local development fallback
       if (currentHost === '127.0.0.1' || currentHost === 'localhost') {
+        if (currentPort === '5174') {
+          return envUrl || 'http://127.0.0.1:8001/api/v1';
+        }
         return envUrl || 'http://127.0.0.1:8000/api/v1';
       }
       // Production on supplivix.com or www.supplivix.com
