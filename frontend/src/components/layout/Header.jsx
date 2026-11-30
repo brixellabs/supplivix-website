@@ -975,7 +975,7 @@ export default function Header({ cartCount: propCartCount }) {
             <span>Follow @supp.livix</span>
           </a>
           <p className="text-[11px] text-ink-muted leading-tight pt-1">
-            Chak No. 79 NB, Sillanwali Road, near bypass, Sargodha
+            Sillanwali Road, near bypass, Sargodha
           </p>
         </div>
       </aside>

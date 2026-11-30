@@ -131,7 +131,7 @@ export default function SEOHead({
         },
         address: {
           '@type': 'PostalAddress',
-          streetAddress: 'Chak No. 79 NB, Sillanwali Road, near bypass',
+          streetAddress: 'Sillanwali Road, near bypass',
           addressLocality: 'Sargodha',
           addressRegion: 'Punjab',
           addressCountry: 'PK',
